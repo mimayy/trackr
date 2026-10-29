@@ -312,12 +312,13 @@ export function ReportsPage() {
           </div>
 
           <Table
-            head={['Date', 'Time', 'Event', 'Location', 'Site', 'Verification', 'Captured', 'Review']}
+            head={['Date', 'Time', 'Event', 'Location', 'Address', 'Site', 'Verification', 'Captured', 'Review']}
             rows={report.data.events.map((event) => [
               formatDate(event.businessDate),
               formatTime(event.eventTime),
               event.eventLabel,
               event.location?.name ?? '—',
+              event.address ?? '—',
               event.siteName ?? '—',
               event.biometricVerified ? 'Fingerprint verified' : 'Not verified',
               event.captureMode === 'OFFLINE' ? 'Offline' : 'Online',
@@ -416,10 +417,10 @@ function toCsv(report: ReportData): { header: string[]; rows: Array<Array<string
       }
     case 'employee-activity':
       return {
-        header: ['Date', 'Time', 'Event', 'Location', 'Site', 'Fingerprint verified', 'Captured', 'Review status'],
+        header: ['Date', 'Time', 'Event', 'Location', 'Address', 'Site', 'Fingerprint verified', 'Captured', 'Review status'],
         rows: report.data.events.map((event) => [
           event.businessDate, formatTime(event.eventTime), event.eventLabel,
-          event.location?.name ?? '', event.siteName ?? '',
+          event.location?.name ?? '', event.address ?? '', event.siteName ?? '',
           event.biometricVerified ? 'Yes' : 'No', event.captureMode, event.reviewStatus,
         ]),
       }

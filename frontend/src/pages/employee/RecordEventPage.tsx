@@ -620,6 +620,7 @@ export function RecordEventPage() {
                   📍 {recorded?.siteName ?? recorded?.locationName}
                 </div>
               )}
+              {recorded?.address && <div className="muted">{recorded.address}</div>}
             </div>
 
             {savedOffline ? (

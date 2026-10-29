@@ -125,6 +125,7 @@ export function ActivitiesPage() {
                               ? '📍 Location recorded'
                               : 'No location recorded'}
                     </div>
+                    {event.address && <div className="tiny muted">{event.address}</div>}
                   </div>
                 </div>
                 <div style={{ textAlign: 'right' }}>

@@ -134,6 +134,7 @@ export function ConsoleEmployeeDetailPage() {
       subtitle: `${formatTime(event.eventTime)}${event.location ? ` · ${event.location.name}` : ''}`,
       detail: (
         <>
+          {event.address && <div>Address: {event.address}</div>}
           <div>GPS accuracy: {event.gpsAccuracyM ? `${Math.round(event.gpsAccuracyM)} m` : 'unknown'}</div>
           <div>Verification: {event.biometricVerified ? 'Fingerprint verified' : 'Not fingerprint-verified'}</div>
         </>
@@ -323,7 +324,9 @@ export function ConsoleEmployeeDetailPage() {
                   <td className="strong">{formatTime(event.eventTime)}</td>
                   <td>{event.eventLabel}</td>
                   <td>
-                    {event.location?.name ?? <span className="muted">Not recognised</span>}
+                    {event.location?.name ??
+                      (event.address ? null : <span className="muted">Not recognised</span>)}
+                    {event.address && <div className="tiny muted">{event.address}</div>}
                     {event.destinationName && (
                       <div className="tiny muted">→ {event.destinationName}</div>
                     )}

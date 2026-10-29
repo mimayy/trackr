@@ -111,7 +111,8 @@ public final class WorkEventDtos {
             boolean needsReview,
             Double latitude,
             Double longitude,
-            String siteName
+            String siteName,
+            String address
     ) {
     }
 
@@ -148,6 +149,7 @@ public final class WorkEventDtos {
             ReviewStatus reviewStatus,
             String reviewNotes,
             String siteName,
+            String address,
             List<FlagView> flags
     ) {
     }

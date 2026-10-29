@@ -35,6 +35,8 @@ trackr:
     origins: http://localhost:5173
   demo:
     seed: false
+  geocoding:
+    provider: none
   storage:
     provider: local
     local-path: ./target/test-photos

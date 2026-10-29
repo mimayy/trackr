@@ -123,6 +123,8 @@ export interface EmployeeEventView {
   latitude?: number
   longitude?: number
   siteName?: string
+  /** Street address looked up from the coordinates, when available. */
+  address?: string
 }
 
 export interface StaffEventView {
@@ -157,6 +159,7 @@ export interface StaffEventView {
   reviewStatus: ReviewStatus
   reviewNotes?: string
   siteName?: string
+  address?: string
   flags: FlagView[]
 }
 

@@ -51,19 +51,22 @@ public class WorkEventService {
     private final LocationService locationService;
     private final WebAuthnService webAuthnService;
     private final SettingsService settingsService;
+    private final GeocodingService geocodingService;
 
     public WorkEventService(WorkEventRepository workEventRepository,
                             PhotoEvidenceRepository photoRepository,
                             WorkLocationRepository locationRepository,
                             LocationService locationService,
                             WebAuthnService webAuthnService,
-                            SettingsService settingsService) {
+                            SettingsService settingsService,
+                            GeocodingService geocodingService) {
         this.workEventRepository = workEventRepository;
         this.photoRepository = photoRepository;
         this.locationRepository = locationRepository;
         this.locationService = locationService;
         this.webAuthnService = webAuthnService;
         this.settingsService = settingsService;
+        this.geocodingService = geocodingService;
     }
 
     /**
@@ -262,6 +265,7 @@ public class WorkEventService {
         event.setLatitude(request.latitude());
         event.setLongitude(request.longitude());
         event.setGpsAccuracyM(request.gpsAccuracyM());
+        geocodingService.addressFor(request.latitude(), request.longitude()).ifPresent(event::setAddress);
 
         double maxAccuracy = settingsService.gpsMaxAccuracyMeters();
         double warnAccuracy = settingsService.gpsWarnAccuracyMeters();

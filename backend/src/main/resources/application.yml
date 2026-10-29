@@ -112,6 +112,16 @@ trackr:
     api-key: ${EMAIL_API_KEY:}
     from: ${EMAIL_FROM:Trackr@Uni-Ace <no-reply@uni-ace.example>}
 
+  # Street address for each recorded position. `nominatim` is OpenStreetMap's
+  # free service (about one lookup a second, which is plenty here); `none`
+  # turns it off. Recording never waits on it for more than the timeout.
+  geocoding:
+    provider: ${GEOCODING_PROVIDER:nominatim}
+    url: ${GEOCODING_URL:https://nominatim.openstreetmap.org/reverse}
+    # OpenStreetMap asks callers to identify themselves; an email is enough.
+    contact: ${GEOCODING_CONTACT:}
+    timeout-ms: ${GEOCODING_TIMEOUT_MS:3000}
+
   retention:
     work-event-days: ${RETENTION_WORK_EVENT_DAYS:1095}
     photo-days: ${RETENTION_PHOTO_DAYS:365}

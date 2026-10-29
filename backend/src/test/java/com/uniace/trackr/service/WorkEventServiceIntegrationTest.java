@@ -58,6 +58,7 @@ class WorkEventServiceIntegrationTest {
      * is what recording does with the answer.
      */
     @MockBean private WebAuthnService webAuthnService;
+    @MockBean private GeocodingService geocodingService;
 
     private Employee employee;
     private UserAccount user;
@@ -246,14 +247,18 @@ class WorkEventServiceIntegrationTest {
     }
 
     @Test
-    @DisplayName("a verified activity stores the phone's position and the fingerprint result")
+    @DisplayName("a verified activity stores the phone's position, its address and the fingerprint result")
     void verifiedActivityKeepsPosition() {
+        when(geocodingService.addressFor(warehouse.getLatitude(), warehouse.getLongitude()))
+                .thenReturn(Optional.of("Km 18 West Service Road, Paranaque"));
+
         var recorded = workEventService.recordOnline(user, employee, request(EventType.TIME_IN, warehouse)).event();
 
         assertThat(recorded.isBiometricVerified()).isTrue();
         assertThat(recorded.getLatitude()).isEqualTo(warehouse.getLatitude());
         assertThat(recorded.getLongitude()).isEqualTo(warehouse.getLongitude());
         assertThat(recorded.getGpsAccuracyM()).isEqualTo(10.0);
+        assertThat(recorded.getAddress()).isEqualTo("Km 18 West Service Road, Paranaque");
     }
 
     @Test

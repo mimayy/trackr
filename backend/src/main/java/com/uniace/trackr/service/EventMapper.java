@@ -34,7 +34,8 @@ public class EventMapper {
                 event.getReviewStatus() == com.uniace.trackr.domain.enums.ReviewStatus.REQUIRES_REVIEW,
                 event.getLatitude(),
                 event.getLongitude(),
-                event.getSiteName());
+                event.getSiteName(),
+                event.getAddress());
     }
 
     public StaffEventView toStaffView(WorkEvent event) {
@@ -71,6 +72,7 @@ public class EventMapper {
                 event.getReviewStatus(),
                 event.getReviewNotes(),
                 event.getSiteName(),
+                event.getAddress(),
                 toFlagViews(event.getFlags()));
     }
 

@@ -89,6 +89,7 @@ export function ActivityDetailPage() {
         {event.siteName && (
           <div className="muted">Site: {event.siteName}</div>
         )}
+        {event.address && <div className="muted">{event.address}</div>}
       </div>
 
       <div className="card stack-sm">

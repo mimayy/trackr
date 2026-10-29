@@ -25,6 +25,7 @@ public class TrackrProperties {
     private final Sync sync = new Sync();
     private final Storage storage = new Storage();
     private final Email email = new Email();
+    private final Geocoding geocoding = new Geocoding();
     private final Retention retention = new Retention();
     private final Demo demo = new Demo();
 
@@ -60,6 +61,7 @@ public class TrackrProperties {
     public Sync getSync() { return sync; }
     public Storage getStorage() { return storage; }
     public Email getEmail() { return email; }
+    public Geocoding getGeocoding() { return geocoding; }
     public Retention getRetention() { return retention; }
     public Demo getDemo() { return demo; }
 
@@ -209,6 +211,29 @@ public class TrackrProperties {
 
         public String getFrom() { return from; }
         public void setFrom(String from) { this.from = from; }
+    }
+
+    public static class Geocoding {
+        private String provider = "nominatim";
+        private String url = "https://nominatim.openstreetmap.org/reverse";
+        private String contact = "";
+        private int timeoutMs = 3000;
+
+        public boolean isEnabled() {
+            return "nominatim".equalsIgnoreCase(provider);
+        }
+
+        public String getProvider() { return provider; }
+        public void setProvider(String provider) { this.provider = provider; }
+
+        public String getUrl() { return url; }
+        public void setUrl(String url) { this.url = url; }
+
+        public String getContact() { return contact; }
+        public void setContact(String contact) { this.contact = contact; }
+
+        public int getTimeoutMs() { return timeoutMs; }
+        public void setTimeoutMs(int timeoutMs) { this.timeoutMs = timeoutMs; }
     }
 
     public static class Retention {

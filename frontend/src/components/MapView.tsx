@@ -4,12 +4,14 @@ import { useEffect } from 'react'
 import { Circle, MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet'
 import type { ReactNode } from 'react'
 
+// `||`, not `??`: the Docker build passes these through as empty strings when
+// they are unset, and an empty tile URL draws a blank grey map.
 const TILE_URL =
-  (import.meta.env.VITE_MAP_TILE_URL as string | undefined) ??
+  (import.meta.env.VITE_MAP_TILE_URL as string | undefined) ||
   'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 const ATTRIBUTION =
-  (import.meta.env.VITE_MAP_ATTRIBUTION as string | undefined) ??
+  (import.meta.env.VITE_MAP_ATTRIBUTION as string | undefined) ||
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
 export interface MapPin {

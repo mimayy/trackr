@@ -62,6 +62,9 @@ services:
       STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
       STORAGE_LOCAL_PATH: /app/data/photos
 
+      GEOCODING_PROVIDER: ${GEOCODING_PROVIDER:-nominatim}
+      GEOCODING_CONTACT: ${GEOCODING_CONTACT:-}
+
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
       SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-Trackr123!}
     ports:

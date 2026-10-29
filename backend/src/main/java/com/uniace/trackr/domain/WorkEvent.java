@@ -68,6 +68,10 @@ public class WorkEvent implements Persistable<UUID> {
     @Column(name = "site_name", length = 120)
     private String siteName;
 
+    /** Street address looked up from the coordinates; null if unavailable. */
+    @Column(name = "address", length = 300)
+    private String address;
+
     @Column(name = "distance_to_location_m")
     private Double distanceToLocationM;
 
@@ -207,6 +211,9 @@ public class WorkEvent implements Persistable<UUID> {
     public void setSiteName(String siteName) {
         this.siteName = siteName;
     }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
 
     public Double getDistanceToLocationM() { return distanceToLocationM; }
     public void setDistanceToLocationM(Double distanceToLocationM) { this.distanceToLocationM = distanceToLocationM; }

@@ -125,6 +125,7 @@ export function MonitoringPage() {
       detail: (
         <div style={{ display: 'grid', gap: 2 }}>
           <div>Location: {event.location?.name ?? 'Not recognised'}</div>
+          {event.address && <div>Address: {event.address}</div>}
           <div>GPS accuracy: {event.gpsAccuracyM ? `${Math.round(event.gpsAccuracyM)} m` : 'unknown'}</div>
           <div>
             Verification: {event.biometricVerified ? 'Fingerprint verified' : 'Not fingerprint-verified'}
@@ -248,7 +249,11 @@ export function MonitoringPage() {
                     </td>
                     <td>{event.eventLabel}</td>
                     <td>{formatDateTime(event.eventTime)}</td>
-                    <td>{event.location?.name ?? <span className="muted">Not recognised</span>}</td>
+                    <td>
+                      {event.location?.name ??
+                        (event.address ? null : <span className="muted">Not recognised</span>)}
+                      {event.address && <div className="tiny muted">{event.address}</div>}
+                    </td>
                     <td>{event.gpsAccuracyM ? `${Math.round(event.gpsAccuracyM)} m` : '—'}</td>
                     <td>
                       {event.withinGeofence === undefined ? (

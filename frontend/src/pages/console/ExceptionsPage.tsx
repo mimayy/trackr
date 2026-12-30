@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { PhotoButton } from '../../components/PhotoButton'
 import { Alert, EmptyState, LoadingPanel, Modal, SeverityPill, Spinner } from '../../components/ui'
 import { ApiError, api, query } from '../../lib/api'
 import { formatDateTime } from '../../lib/format'
@@ -219,6 +220,12 @@ function ReviewModal({
           <div className="strong">{row.employeeName}</div>
           <div className="small muted">{formatDateTime(row.eventTime)}</div>
         </div>
+
+        {row.photoId && (
+          <div>
+            <PhotoButton photoId={row.photoId} title={`${row.employeeName} · ${row.eventLabel}`} />
+          </div>
+        )}
 
         <div className="stack-sm">
           {row.flags.map((flag) => (

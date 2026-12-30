@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { MapView, type MapPin } from '../../components/MapView'
+import { PhotoButton } from '../../components/PhotoButton'
 import { AccountStatusPill, Alert, LoadingPanel, Modal, Pill, Spinner } from '../../components/ui'
 import { ApiError, api, query } from '../../lib/api'
 import { formatDate, formatDateTime, formatTime, todayInZone } from '../../lib/format'
@@ -316,6 +317,7 @@ export function ConsoleEmployeeDetailPage() {
                 <th>Fingerprint</th>
                 <th>Captured</th>
                 <th>Sync</th>
+                <th>Photo</th>
               </tr>
             </thead>
             <tbody>
@@ -358,11 +360,21 @@ export function ConsoleEmployeeDetailPage() {
                       <Pill tone="success">Synced</Pill>
                     )}
                   </td>
+                  <td>
+                    {event.photoId ? (
+                      <PhotoButton
+                        photoId={event.photoId}
+                        title={`${event.eventLabel} · ${formatDateTime(event.eventTime)}`}
+                      />
+                    ) : (
+                      <span className="muted">—</span>
+                    )}
+                  </td>
                 </tr>
               ))}
               {events.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="table-empty">Nothing recorded on this date.</td>
+                  <td colSpan={9} className="table-empty">Nothing recorded on this date.</td>
                 </tr>
               )}
             </tbody>

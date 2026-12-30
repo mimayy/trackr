@@ -343,6 +343,7 @@ export interface ExceptionRow {
   reviewStatus: ReviewStatus
   flags: FlagView[]
   highestSeverity: FlagSeverity
+  photoId?: string
 }
 
 export interface AuditRow {

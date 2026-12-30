@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { MapView, type MapPin } from '../../components/MapView'
+import { PhotoButton } from '../../components/PhotoButton'
 import { Alert, LoadingPanel, Pill } from '../../components/ui'
 import { api, query } from '../../lib/api'
 import { formatDateTime, formatTime, todayInZone } from '../../lib/format'
@@ -238,6 +239,7 @@ export function MonitoringPage() {
                   <th>Geofence</th>
                   <th>Verification</th>
                   <th>Captured</th>
+                  <th>Photo</th>
                 </tr>
               </thead>
               <tbody>
@@ -272,11 +274,21 @@ export function MonitoringPage() {
                       )}
                     </td>
                     <td>{event.captureMode === 'OFFLINE' ? 'Offline' : 'Online'}</td>
+                    <td>
+                      {event.photoId ? (
+                        <PhotoButton
+                          photoId={event.photoId}
+                          title={`${event.employeeName} · ${event.eventLabel} · ${formatDateTime(event.eventTime)}`}
+                        />
+                      ) : (
+                        <span className="muted">—</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
                 {events.length === 0 && (
                   <tr>
-                    <td colSpan={8} className="table-empty">Nothing recorded for these filters.</td>
+                    <td colSpan={9} className="table-empty">Nothing recorded for these filters.</td>
                   </tr>
                 )}
               </tbody>

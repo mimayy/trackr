@@ -219,7 +219,8 @@ public class ReviewService {
                 event.getCaptureMode(),
                 event.getReviewStatus(),
                 mapper.toFlagViews(event.getFlags()),
-                highest);
+                highest,
+                event.getPhoto() == null ? null : event.getPhoto().getId());
     }
 
     private static AdjustmentRow toRow(EventAdjustment adjustment) {

@@ -260,7 +260,8 @@ public final class AdminDtos {
             CaptureMode captureMode,
             ReviewStatus reviewStatus,
             List<WorkEventDtos.FlagView> flags,
-            FlagSeverity highestSeverity
+            FlagSeverity highestSeverity,
+            UUID photoId
     ) {
     }
 

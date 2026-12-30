@@ -42,3 +42,4 @@ frontend/vite.log.err
 frontend/tunnel.log
 frontend/tunnel.log.err
 backend/target/api.log
+.neon
